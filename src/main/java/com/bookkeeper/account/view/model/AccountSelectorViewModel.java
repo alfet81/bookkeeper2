@@ -22,7 +22,8 @@ public class AccountSelectorViewModel {
   private final AccountService accountService;
   private final AccountTreeViewItemMapper accountTreeViewItemMapper;
 
-  private final ObjectProperty<Account> selectedAccount = new SimpleObjectProperty<>(this, "selectedAccount");
+  private final ObjectProperty<Account> selectedAccount =
+      new SimpleObjectProperty<>(this, "selectedAccount");
 
 
   public ObjectProperty<Account> selectedAccountProperty() {
@@ -62,6 +63,7 @@ public class AccountSelectorViewModel {
 
 
   private List<AccountTreeViewItem> mapAccounts(List<Account> accounts) {
-    return accountTreeViewItemMapper.toAccountTreeViewItems(accounts, new AccountTreeViewItemCyclicGraphContext());
+    return accountTreeViewItemMapper.toAccountTreeViewItems(accounts,
+        new AccountTreeViewItemCyclicGraphContext());
   }
 }

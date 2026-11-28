@@ -14,7 +14,8 @@ import java.util.List;
 public interface AccountTreeViewItemMapper {
 
   @Mapping(target = "value", source = ".")
-  AccountTreeViewItem toAccountTreeViewItem(Account account, @Context AccountTreeViewItemCyclicGraphContext context);
+  AccountTreeViewItem toAccountTreeViewItem(Account account,
+      @Context AccountTreeViewItemCyclicGraphContext context);
 
   List<AccountTreeViewItem> toAccountTreeViewItems(List<Account> accounts,
       @Context AccountTreeViewItemCyclicGraphContext context);

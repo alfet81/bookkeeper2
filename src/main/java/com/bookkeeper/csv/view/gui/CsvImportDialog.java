@@ -40,8 +40,8 @@ public class CsvImportDialog extends Dialog<List<CsvRecordItem>> {
   private CsvRecordTableView csvRecordTableView;
 
 
-  public CsvImportDialog(AccountSelectorView accountSelectorView, CategorySelectorView categorySelectorView,
-      CsvImportDialogViewModel viewModel) {
+  public CsvImportDialog(AccountSelectorView accountSelectorView,
+      CategorySelectorView categorySelectorView, CsvImportDialogViewModel viewModel) {
     this.accountSelectorView = accountSelectorView;
     this.categorySelectorView = categorySelectorView;
     this.viewModel = viewModel;
@@ -61,7 +61,8 @@ public class CsvImportDialog extends Dialog<List<CsvRecordItem>> {
 
   private void setResultConverter() {
     setResultConverter(
-        buttonType -> (buttonType == FINISH ? viewModel.getCsvRecordItems().stream().toList() : emptyList()));
+        buttonType -> (buttonType == FINISH ? viewModel.getCsvRecordItems().stream().toList()
+            : emptyList()));
   }
 
 
@@ -71,7 +72,8 @@ public class CsvImportDialog extends Dialog<List<CsvRecordItem>> {
     var categorySelectorPane = buildCategorySelectorPane();
     csvRecordTableView = buildCsvTableView();
     var tablePane = new ScrollPane(csvRecordTableView);
-    return new VBox(accountSelectorPane, accountCurrencyDisplayPane, categorySelectorPane, tablePane);
+    return new VBox(accountSelectorPane, accountCurrencyDisplayPane, categorySelectorPane,
+        tablePane);
   }
 
 

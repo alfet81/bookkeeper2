@@ -41,8 +41,8 @@ public class CsvImportManager {
 
       csvImportDialogViewModel.loadFile(csvFile);
 
-      var result = new CsvImportDialog(accountSelectorView, categorySelectorView, csvImportDialogViewModel)
-          .showAndWait();
+      var result = new CsvImportDialog(accountSelectorView, categorySelectorView,
+          csvImportDialogViewModel).showAndWait();
 
       result.ifPresent(items -> {
         log.trace("Saving {} items", items.size());

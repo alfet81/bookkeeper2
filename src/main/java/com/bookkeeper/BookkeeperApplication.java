@@ -35,11 +35,12 @@ public class BookkeeperApplication extends AbstractJavaFxApplication implements 
   private static final Predicate<String> MAPSTRUCT_MAPPERS = (String beanName) ->
       isBookkeeperBean(beanName) && beanName.endsWith(MAPPER_BEAN_SUFFIX);
 
-  private static final Predicate<String> VIEW_MODELS = (String beanName) -> isBookkeeperBean(beanName)
-      && beanName.endsWith(VIEW_MODEL_BEAN_SUFFIX);
+  private static final Predicate<String> VIEW_MODELS = (String beanName) ->
+      isBookkeeperBean(beanName) && beanName.endsWith(VIEW_MODEL_BEAN_SUFFIX);
 
-  private static final Predicate<String> OTHER_COMPONENTS = (String beanName) -> isBookkeeperBean(beanName)
-      && !(beanName.endsWith(MAPPER_BEAN_SUFFIX) || beanName.endsWith(VIEW_MODEL_BEAN_SUFFIX));
+  private static final Predicate<String> OTHER_COMPONENTS = (String beanName) ->
+      isBookkeeperBean(beanName)
+          && !(beanName.endsWith(MAPPER_BEAN_SUFFIX) || beanName.endsWith(VIEW_MODEL_BEAN_SUFFIX));
 
   @Setter(onMethod_ = { @Autowired(required = false) })
   private CacheManager cacheManager;
@@ -73,13 +74,15 @@ public class BookkeeperApplication extends AbstractJavaFxApplication implements 
 
 
   private static boolean isBookkeeperBean(String beanName) {
-    return AppContext.getType(beanName).map(beanType -> beanType.getPackage().getName().startsWith(BASE_PACKAGE))
+    return AppContext.getType(beanName)
+        .map(beanType -> beanType.getPackage().getName().startsWith(BASE_PACKAGE))
         .orElse(false);
   }
 
 
   private static List<String> getAnnotatedBeanNames(Class<? extends Annotation> annotation) {
-    return List.of(Arrays.stream(AppContext.getBeanNamesForAnnotation(annotation)).sorted().toArray(String[]::new));
+    return List.of(Arrays.stream(AppContext.getBeanNamesForAnnotation(annotation)).sorted()
+        .toArray(String[]::new));
   }
 
 

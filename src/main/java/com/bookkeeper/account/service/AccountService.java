@@ -37,6 +37,7 @@ public class AccountService {
   }
 
 
+  @Transactional
   public Account save(Account account) {
     com.bookkeeper.account.jpa.Account accountEntity;
     com.bookkeeper.account.jpa.Account parentAccountEntity;
